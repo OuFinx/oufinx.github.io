@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Володимир Стеценко</title>
+<meta name="description" content="DevOps-інженер з Києва. Пет-проєкти, homelab, блог і стек.">
+<link rel="canonical" href="https://oufinx.github.io/">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://oufinx.github.io/">
+<meta property="og:site_name" content="oufinx">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Володимир Стеценко">
+<meta property="og:description" content="DevOps-інженер з Києва. Пет-проєкти, homelab, блог і стек.">
+<meta property="og:image" content="https://oufinx.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Володимир Стеценко - DevOps, пет-проєкти">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://oufinx.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #fff; --fg: #383838; --muted: #8f9193; --accent: #2bbc8a; --line: #d0d0d0; }
+  html { border-top: 2px solid var(--fg); }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.75 "JetBrains Mono", monospace; }
+  main { max-width: 48rem; margin: 0 auto; padding: 4rem 1.5rem; }
+  a { color: inherit; text-decoration: none; background-image: linear-gradient(transparent, transparent 5px, var(--fg) 5px, var(--fg)); background-position: bottom; background-size: 100% 6px; background-repeat: repeat-x; }
+  a:hover { background-image: linear-gradient(transparent, transparent 4px, var(--accent) 4px, var(--accent)); }
+  h1 { font-size: 24px; margin: 0; }
+  nav { margin-top: 2px; display: flex; flex-wrap: wrap; row-gap: 2px; }
+  nav a, nav a:hover { color: var(--accent); background: none; }
+  nav a + a { margin-left: 0.6rem; padding-left: 0.8rem; border-left: 1px dotted var(--line); }
+  h2 { color: var(--accent); font-size: 20px; margin: 3rem 0 1rem; }
+  h3 { color: var(--muted); font-size: 14px; font-weight: 700; margin: 1.5rem 0 .6rem; }
+  h2 + h3 { margin-top: 0; }
+  /* social: FontAwesome Free brand icons (CC BY 4.0, fontawesome.com) */
+  nav.social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  nav.social a, nav.social a:hover { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin: 0; padding: 0; border: 1px solid #e2e2e2; border-left: 1px solid #e2e2e2; border-radius: 50%; background: #fff; color: var(--fg); transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s; }
+  nav.social a:hover { background: var(--c); border-color: var(--c); color: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.18); }
+  nav.social svg { width: 17px; height: 17px; fill: currentColor; }
+  nav.social svg.dou { width: 28px; height: 17px; }
+  .json { margin: 0; padding: 16px 18px; background: #fff; border: 1px solid #e2e2e2; border-radius: 8px; font: 12.5px/1.6 "JetBrains Mono", monospace; max-height: 26rem; overflow: auto; }
+  .json .k { color: #c2185b; }
+  .json .s { color: #2b8a5e; }
+  .json .p { color: var(--muted); }
+  @media (max-width: 600px) { .json { font-size: 11.5px; padding: 14px; } }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+  .cards a { box-sizing: border-box; height: 92px; overflow: hidden; display: flex; gap: 12px; padding: 14px; border: 1px solid #e2e2e2; border-radius: 8px; background: none; transition: border-color .15s, transform .15s; }
+  .cards a:hover { border-color: var(--accent); transform: translateY(-2px); background: none; }
+  .cards a { align-items: center; }
+  .cards img, .cards .ico { flex: none; box-sizing: border-box; width: 44px; height: 44px; border-radius: 50%; object-fit: contain; padding: 9px; background: #f2f4f3; }
+  .cards img.full { padding: 0; object-fit: cover; }
+  .cards img.tight { padding: 2px; }
+  .cards .ico { display: inline-flex; align-items: center; justify-content: center; padding: 0; background: var(--fg); color: #fff; font-weight: 700; }
+  .cards b { display: block; }
+  .grave a { border-color: #e6e6e6; }
+  .grave .ico { background: #fff; }
+  .tree { align-items: start; }
+  .subs { list-style: none; margin: 0 0 0 36px; padding: 4px 0 0; border-left: 1px dashed var(--line); }
+  .subs li { position: relative; padding: 5px 0 0 18px; font-size: 12.5px; line-height: 1.5; }
+  .subs li::before { content: ""; position: absolute; left: 0; top: calc(50% + .5px); width: 12px; border-top: 1px dashed var(--line); }
+  .subs li:last-child::after { content: ""; position: absolute; left: -1px; top: calc(50% + 1.5px); bottom: 0; width: 1px; background: var(--bg); }
+  .cards .subs a, .cards .subs a:hover { all: unset; cursor: pointer; display: inline-block; padding: 0 6px 2px 2px; }
+  .subs a b { color: var(--fg); background-image: linear-gradient(transparent, transparent 5px, var(--fg) 5px, var(--fg)); background-position: bottom; background-size: 100% 1px; background-repeat: no-repeat; }
+  .subs a:hover b { color: var(--accent); }
+  .subs a span { color: var(--muted); }
+  .cards .ico.paused { background: #f2f4f3; }
+  .paused svg { width: 34px; height: 34px; }
+  .grave svg { width: 34px; height: 34px; overflow: visible; }
+  .grave a:hover svg { animation: wig .45s ease-in-out 2; }
+  .grave a { cursor: pointer; }
+  #rip { width: min(34rem, calc(100vw - 3rem)); box-sizing: border-box; padding: 0; border: 1px solid #e2e2e2; border-radius: 12px; color: var(--fg); font: inherit; }
+  #rip::backdrop { background: rgba(56,56,56,.35); }
+  #rip > div { padding: 24px; }
+  #rip .ico { display: block; margin-bottom: 8px; }
+  #rip .ico svg { width: 64px; height: 64px; }
+  #rip b { font-size: 18px; }
+  #rip p { margin: 8px 0 0; }
+  #rip .go { display: inline-block; margin-top: 12px; }
+  #rip .go[hidden] { display: none; }
+  .grave .alive { color: var(--accent); font-size: 12px; }
+  #rip .x { position: absolute; top: 10px; right: 14px; border: 0; background: none; font: 22px/1 inherit; color: var(--muted); cursor: pointer; }
+  @keyframes wig { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+  .cards div span { font-size: 12.5px; color: var(--muted); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  header { display: flex; align-items: center; gap: 20px; }
+  .avatar { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; flex: none; }
+  .cards a, .cards a:hover { background: #fff; }
+  .grave a, .grave a:hover { background: #f3f3f3; }
+  #lang { position: absolute; top: 1.2rem; right: 1.5rem; display: flex; gap: 2px; font-size: 12px; }
+  #lang button { font: inherit; color: var(--muted); background: #fff; border: 1px solid #e2e2e2; padding: 2px 9px; cursor: pointer; }
+  #lang button:first-child { border-radius: 999px 0 0 999px; }
+  #lang button:last-child { border-radius: 0 999px 999px 0; }
+  #lang button.on { color: #fff; background: var(--fg); border-color: var(--fg); }
+  #bgfx { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+  main { position: relative; }
+  .bio { margin-top: 2rem; }
+  .bio p { margin: 0 0 0.9rem; }
+  .bio details { margin: 0 0 0.9rem; }
+  .bio summary { cursor: pointer; color: var(--accent); list-style: none; margin-bottom: 0.9rem; }
+  .bio summary::-webkit-details-marker { display: none; }
+  .bio summary::before { content: "+ "; }
+  .bio details[open] summary::before { content: "- "; }
+  @media (max-width: 600px) {
+    main { padding: 3.5rem 1.25rem 2.5rem; }
+    header { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .avatar { width: 96px; height: 96px; }
+    #lang { top: 1rem; right: 1.25rem; }
+    .cards a { height: 112px; }
+    nav { column-gap: 14px; }
+    nav a + a { margin-left: 0; padding-left: 0; border-left: 0; }
+    .cards div span { -webkit-line-clamp: 3; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div id="lang"><button data-l="uk">UA</button><button data-l="en">EN</button></div>
+  <header>
+    <img class="avatar" src="img/me.jpg" alt="Володимир Стеценко">
+    <div>
+    <h1 data-en="Volodymyr Stetsenko">Володимир Стеценко</h1>
+    <nav class="social"><a href="https://www.linkedin.com/in/stetsenko-volodymyr/" title="LinkedIn" aria-label="LinkedIn" style="--c:#0a66c2"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a><a href="https://dou.ua/users/vladimir-stetsenko/" title="DOU" aria-label="DOU" style="--c:#000"><svg class="dou" viewBox="0 0 512 300" aria-hidden="true"><text x="256" y="228" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="230" letter-spacing="-8">DOU</text></svg></a><a href="https://github.com/OuFinx" title="GitHub" aria-label="GitHub" style="--c:#24292f"><svg viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></a><a href="https://www.threads.com/@oufinx" title="Threads" aria-label="Threads" style="--c:#000"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M331.5 235.7c2.2 .9 4.2 1.9 6.3 2.8c29.2 14.1 50.6 35.2 61.8 61.4c15.7 36.5 17.2 95.8-30.3 143.2c-36.2 36.2-80.3 52.5-142.6 53h-.3c-70.2-.5-124.1-24.1-160.4-70.2c-32.3-41-48.9-98.1-49.5-169.6V256v-.2C17 184.3 33.6 127.2 65.9 86.2C102.2 40.1 156.2 16.5 226.4 16h.3c70.3 .5 124.9 24 162.3 69.9c18.4 22.7 32 50 40.6 81.7l-40.4 10.8c-7.1-25.8-17.8-47.8-32.2-65.4c-29.2-35.8-73-54.2-130.5-54.6c-57 .5-100.1 18.8-128.2 54.4C72.1 146.1 58.5 194.3 58 256c.5 61.7 14.1 109.9 40.3 143.3c28 35.6 71.2 53.9 128.2 54.4c51.4-.4 85.4-12.6 113.7-40.9c32.3-32.2 31.7-71.8 21.4-95.9c-6.1-14.2-17.1-26-31.9-34.9c-3.7 26.9-11.8 48.3-24.7 64.8c-17.1 21.8-41.4 33.6-72.7 35.3c-23.6 1.3-46.3-4.4-63.9-16c-20.8-13.8-33-34.8-34.3-59.3c-2.5-48.3 35.7-83 95.2-86.4c21.1-1.2 40.9-.3 59.2 2.8c-2.4-14.8-7.3-26.6-14.6-35.2c-10-11.7-25.6-17.7-46.2-17.8H227c-16.6 0-39 4.6-53.3 26.3l-34.4-23.6c19.2-29.1 50.3-45.1 87.8-45.1h.8c62.6 .4 99.9 39.5 103.7 107.7l-.2 .2zm-156 68.8c1.3 25.1 28.4 36.8 54.6 35.3c25.6-1.4 54.6-11.4 59.5-73.2c-13.2-2.9-27.8-4.4-43.4-4.4c-4.8 0-9.6 .1-14.4 .4c-42.9 2.4-57.2 23.2-56.2 41.8l-.1 .1z"/></svg></a><a href="https://www.instagram.com/oufinx" title="Instagram" aria-label="Instagram" style="--c:#e1306c"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a><a href="https://t.me/oufinx" title="Telegram" aria-label="Telegram" style="--c:#229ed9"><svg viewBox="0 0 496 512" aria-hidden="true"><path d="M248,8C111.033,8,0,119.033,0,256S111.033,504,248,504,496,392.967,496,256,384.967,8,248,8ZM362.952,176.66c-3.732,39.215-19.881,134.378-28.1,178.3-3.476,18.584-10.322,24.816-16.948,25.425-14.4,1.326-25.338-9.517-39.287-18.661-21.827-14.308-34.158-23.215-55.346-37.177-24.485-16.135-8.612-25,5.342-39.5,3.652-3.793,67.107-61.51,68.335-66.746.153-.655.3-3.1-1.154-4.384s-3.59-.849-5.135-.5q-3.283.746-104.608,69.142-14.845,10.194-26.894,9.934c-8.855-.191-25.888-5.006-38.551-9.123-15.531-5.048-27.875-7.717-26.8-16.291q.84-6.7,18.45-13.7,108.446-47.248,144.628-62.3c68.872-28.647,83.183-33.623,92.511-33.789,2.052-.034,6.639.474,9.61,2.885a10.452,10.452,0,0,1,3.53,6.716A43.765,43.765,0,0,1,362.952,176.66Z"/></svg></a></nav>
+    </div>
+  </header>
+
+  <div class="bio">
+    <p data-en="Hi, I&#x27;m Volodymyr) DevOps engineer from Kyiv. About 15 years in IT, 7+ of them in DevOps. The road was fun - I made pizza at Domino&#x27;s, did time in a call center &lt;i&gt;(still hate talking on the phone, trauma)&lt;/i&gt;, then support, sysadmin, a developer at times, and I tried being a project manager, but it didn&#x27;t click. I&#x27;m proud of everything that brought me to where I am now)">Привіт, я Вова) DevOps-інженер з Києва. В айті десь 15 років, з них понад 7 у девопсі. Шлях був веселий - попрацював піцайолою в Домінос, посидів у колцентрі <i>(після нього досі не люблю говорити по телефону, травма)</i>, потім сапорт, сисадмін, моментами розробник, а ще спробував себе проджектом, але не зайшло. Пишаюсь усім, що привело мене туди, де я зараз)</p>
+    <details>
+      <summary data-en="Read more about me">Більше про мене</summary>
+      <p data-en="These days I&#x27;m a bit of a Swiss army knife - DevOps, team lead, mentor, getting through an audit, building a website, talking to a client and much more. I know for sure it&#x27;s always DNS, and I&#x27;ve seen more YAML than I&#x27;d like">Зараз я такий собі швейцарський ніж - можу бути девопсом, тімлідом, ментором, аудит пройти, сайт розробити, з клієнтом поговорити і багато іншого. Точно знаю, що проблема завжди в DNS, і бачив більше YAML, ніж хотілося б</p>
+      <p data-en="Outside of work, first and foremost - time with my wife. I also play squash, vibe-code, tinker with my home server so movies and shows are easy to watch, and keep coming up with new ideas. I play games too, but without the childhood enthusiasm, because by the time a game downloads, the urge is gone)">Поза роботою найперше - час з дружиною. А ще граю в сквош, вайбкоджу, колупаю домашній сервер, щоб зручно було дивитись фільми й серіали, і постійно придумую нові ідеї. В ігри теж граю, але вже без дитячого ентузіазму, бо поки гра скачається, бажання пропадає)</p>
+      <p data-en="I build everything for myself first. Wantsy happened because I couldn&#x27;t find a simple, nice service to list gifts and share them with friends. It was my very first vibe-coding project, back when Lovable was just starting, and it took me about three months to make it actually work. AstroNavigator I built for my mother-in-law, she does astrology, and Mistok because it&#x27;s just a really interesting puzzle - piecing together bits scattered across archives. If it makes someone&#x27;s life a bit easier along the way, that&#x27;s awesome and I&#x27;m really happy about it">Все роблю в першу чергу для себе. Wantsy з'явився, бо я не знайшов простого і гарного сервісу, щоб накидати подарунків і пошерити з друзями. Це був мій найперший вайбкод, ще на зорі Lovable, і десь три місяці я його доводив, щоб воно запрацювало. АстроНавігатор зробив для тещі, вона займається астрологією, а Місток - бо це просто дуже цікава задача - звести докупи розкидані по архівах шматочки. Якщо при цьому комусь стає трішки легше жити, то це взагалі круто і я дуже радий</p>
+      <p data-en="I&#x27;ve been running a blog since 2018 &lt;i&gt;(well, kind of, I started it, dropped it for 5 years, and now I&#x27;m coming back)&lt;/i&gt;. It survived covid, the war and a few of my own rethinks, and I&#x27;m coming back because I miss the cozy days when people wrote about their own mistakes, jokes and thoughts themselves">Ще з 2018 веду блог <i>(ну як веду, почав, закинув на 5 років, а зараз повертаюсь)</i>. Він пережив ковід, війну і кілька моїх переосмислень, а повертаюсь я, бо скучив за тією ламповістю, коли люди самі писали про свої граблі, жарти й думки</p>
+    </details>
+    <p data-en="Below is what I&#x27;ve shipped so far. The goal is simple - make the world a little better. Want to say something - just write :)">Нижче те, що вже запустив. Мета проста - зробити світ трішки кращим. Хочете щось написати - пишіть :)</p>
+  </div>
+
+  <h2 data-en="Alive and kicking">Живі проєкти</h2>
+  <div class="cards tree">
+    <div class="proj">
+      <a href="https://mistok.wiki"><img class="full" src="img/mistok.svg" alt=""><div><b data-en="Mistok">Місток</b><span data-en="History of Ukrainian villages from archive records, every claim sourced">Історія українських сіл з архівних джерел, кожне твердження з посиланням</span></div></a>
+      <ul class="subs">
+        <li><a href="https://github.com/mistok-wiki/chytalnia"><b data-en="Chytalnia">Читальня</b> <span data-en="where and how to look for relatives in archives">де і як шукати рідних в архівах</span></a></li>
+        <li><a href="https://mistok.wiki/leleka"><b data-en="Leleka">Лелека</b> <span data-en="finds the page with your great-grandfather in a civil registry book">знайде сторінку з прадідом у книзі РАЦС</span></a></li>
+      </ul>
+    </div>
+    <div class="proj">
+      <a href="https://wantsy.org"><img class="tight" src="img/wantsy.png" alt=""><div><b>Wantsy</b><span data-en="Wishlists where friends quietly reserve gifts">Списки бажань з бронюванням подарунків</span></div></a>
+      <ul class="subs">
+        <li><a href="https://t.me/wantsy_bot"><b>Wantsy bot</b> <span data-en="the same wishlist in Telegram, linked to the site">той самий вішліст у Telegram, підключений до сайту</span></a></li>
+      </ul>
+    </div>
+    <div class="proj">
+      <a href="https://astro-navigator.com"><img src="img/astro.png" alt=""><div><b data-en="AstroNavigator">АстроНавігатор</b><span data-en="Astrology calculators in Ukrainian">Астрологічні калькулятори українською</span></div></a>
+      <ul class="subs">
+        <li><a href="https://t.me/astro_reality_bot"><b data-en="AstroNavigator bot">АстроНавігатор бот</b> <span data-en="bot for the Astro Reality channel">бот каналу «Астро Реальність»</span></a></li>
+      </ul>
+    </div>
+    <div class="proj">
+      <a href="https://darkmedia.pp.ua"><img src="img/darkmedia.png" alt=""><div><b data-en="Pidnebesnyi blog">Піднебесний блог</b><span data-en="My blog about DevOps, homelab and more (in Ukrainian)">Мій блог про девопс, homelab і все, що цікаво</span></div></a>
+    </div>
+  </div>
+
+  <h3>Open source</h3>
+  <div class="cards tree">
+    <div class="proj">
+      <a href="https://github.com/OuFinx/s3lo"><img class="full" src="img/s3lo.png" alt=""><div><b>s3lo</b><span data-en="Use AWS S3 as a container image registry">AWS S3 як реєстр контейнерних образів</span></div></a>
+      <ul class="subs">
+        <li><a href="https://github.com/OuFinx/s3lo-operator"><b>s3lo-operator</b> <span data-en="pulls images from S3 straight into Kubernetes">тягне образи з S3 прямо в Kubernetes</span></a></li>
+        <li><a href="https://github.com/OuFinx/s3lo-action"><b>s3lo-action</b> <span data-en="s3lo as a GitHub Action for CI">s3lo як GitHub Action для CI</span></a></li>
+      </ul>
+    </div>
+    <a href="https://github.com/OuFinx/waffle"><img src="img/waffle.png" alt=""><div><b>Waffle</b><span data-en="Private meeting notes for macOS">Приватні нотатки зустрічей для macOS</span></div></a>
+  </div>
+
+  <h2 data-en="On pause">На паузі</h2>
+  <div class="cards tree">
+    <a href="https://grida.online"><span class="ico paused"><svg><use href="#t-hand"/></svg></span><div><b>Grida</b><span data-en="A word game, Balda in English. Still breathing, but few players">Гра в слова, англійська Балда. Ще дихає, але людей мало</span></div></a>
+
+    <a href="https://getmywins.com"><span class="ico paused"><svg><use href="#t-trophy"/></svg></span><div><b>MyWins</b><span data-en="A reminder of your own wins. Not sure what to do with it yet">Нагадувалка про свої перемоги. Поки не знаю, що з нею робити</span></div></a>
+    <div class="proj">
+      <a href="https://stellarfinn.com"><span class="ico paused"><svg><use href="#t-vinyl"/></svg></span><div><b>Stellar Finn</b><span data-en="Foreign songs translated into Ukrainian with AI, 7k followers. Maybe I will come back">Зарубіжні пісні українською через ШІ, 7к підписників. Може ще повернусь</span></div></a>
+      <ul class="subs">
+        <li><a href="https://www.tiktok.com/@stellarfinn"><b>TikTok</b></a><a href="https://www.instagram.com/stellar.finn"><b>Instagram</b></a><a href="https://www.youtube.com/@stellarfinn"><b>YouTube</b></a></li>
+      </ul>
+    </div>  </div>
+
+  <h2 data-en="Graveyard">Кладовище</h2>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="t-rip" viewBox="0 0 32 32"><path d="M9 28V14a7 7 0 0 1 14 0v14z" fill="#cdd2d5" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><text x="16" y="20" font-size="5.5" font-weight="700" text-anchor="middle" fill="#383838" font-family="monospace">RIP</text><path d="M5 28h22" stroke="#4fa35a" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="t-flower" viewBox="0 0 32 32"><path d="M9 28V14a7 7 0 0 1 14 0v14z" fill="#cdd2d5" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 15h6M16 12v7" stroke="#383838" stroke-width="1.4"/><path d="M5 28h22" stroke="#4fa35a" stroke-width="3" stroke-linecap="round"/><path d="M24 27v-5" stroke="#4fa35a" stroke-width="1.4"/><circle cx="24" cy="21" r="2.6" fill="#ff8fb1" stroke="#383838" stroke-width="1"/><circle cx="24" cy="21" r="1" fill="#ffd84d"/></symbol>
+    <symbol id="t-crack" viewBox="0 0 32 32"><g transform="rotate(8 16 28)"><path d="M9 28V14a7 7 0 0 1 14 0v14z" fill="#cdd2d5" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><path d="M18 8l-2 4 3 3-2 4" fill="none" stroke="#383838" stroke-width="1.2"/></g><path d="M5 28h22" stroke="#4fa35a" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="t-ghost" viewBox="0 0 32 32"><path d="M9 28V14a7 7 0 0 1 14 0v14z" fill="#cdd2d5" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 28h22" stroke="#4fa35a" stroke-width="3" stroke-linecap="round"/><path d="M19 13c0-5 9-5 9 0v7l-1.5-1.5-1.5 1.5-1.5-1.5-1.5 1.5-1.5-1.5-1.5 1.5z" fill="#fff" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><circle cx="22" cy="12.5" r=".9" fill="#383838"/><circle cx="25" cy="12.5" r=".9" fill="#383838"/></symbol>
+    <symbol id="t-throne" viewBox="0 0 32 32"><path d="M12 7h8l4 6-3 16h-10l-3-16z" fill="#a9744a" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 12v8M13 15h6" stroke="#f3d9b5" stroke-width="1.8" stroke-linecap="round"/><path d="M11.5 5l1-4 2.5 2.5L16 0l1 3.5L19.5 1l1 4z" fill="#ffd84d" stroke="#383838" stroke-width="1.1" stroke-linejoin="round"/></symbol>
+    <symbol id="t-cross" viewBox="0 0 32 32"><path d="M13.5 28V13h-5V9h5V4h5v5h5v4h-5v15z" fill="#cdd2d5" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 28h22" stroke="#4fa35a" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="t-sign" viewBox="0 0 32 32"><path d="M5 29c2-5 20-5 22 0z" fill="#9a6b45" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 24V13" stroke="#383838" stroke-width="1.6"/><rect x="9" y="6" width="14" height="9" rx="1.5" fill="#f3d9b5" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><text x="16" y="13.3" font-size="7" font-weight="700" text-anchor="middle" fill="#383838" font-family="monospace">?</text></symbol>
+    <symbol id="t-skull" viewBox="0 0 32 32"><path d="M8 14a8 8 0 0 1 16 0c0 3-1.5 4.5-3 5.5V24H11v-4.5C9.5 18.5 8 17 8 14z" fill="#f4f1e8" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12.6" cy="14" r="2.1" fill="#383838"/><circle cx="19.4" cy="14" r="2.1" fill="#383838"/><path d="M16 16.8l-1.1 2h2.2z" fill="#383838"/><path d="M13.7 24v-2.5M16 24v-2.5M18.3 24v-2.5" stroke="#383838" stroke-width="1"/><path d="M6 29l20-3M6 26l20 3" stroke="#383838" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="t-candle" viewBox="0 0 32 32"><rect x="12" y="13" width="8" height="15" rx="1" fill="#f4ead5" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 13v-2.5" stroke="#383838" stroke-width="1.2"/><path d="M16 3c3 3 3 6 0 7.5c-3-1.5-3-4.5 0-7.5z" fill="#ffb020" stroke="#383838" stroke-width="1"/><path d="M5 28h22" stroke="#4fa35a" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="t-shovel" viewBox="0 0 32 32"><path d="M19 3v15" stroke="#8a5a32" stroke-width="2.4" stroke-linecap="round"/><path d="M16 3h6" stroke="#383838" stroke-width="2" stroke-linecap="round"/><path d="M15.5 17h7v5l-3.5 3.5-3.5-3.5z" fill="#b8c0c6" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 29c2-5 20-5 22 0z" fill="#9a6b45" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 27c1-2 4-2.5 6-2.5" stroke="#383838" stroke-width="1"/></symbol>
+    <symbol id="t-note" viewBox="0 0 32 32"><path d="M9 28V14a7 7 0 0 1 14 0v14z" fill="#cdd2d5" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><path d="M17.5 11v7.5M17.5 11l2.8 1.2" stroke="#383838" stroke-width="1.4" stroke-linecap="round"/><circle cx="15.8" cy="18.8" r="1.9" fill="#383838"/><path d="M5 28h22" stroke="#4fa35a" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="t-hand" viewBox="0 0 32 32"><path d="M12.5 26v-9l-2-3.5a1.2 1.2 0 0 1 2-1.2l1 1.6V8a1.2 1.2 0 0 1 2.4 0v5V6.5a1.2 1.2 0 0 1 2.4 0V13V8.5a1.2 1.2 0 0 1 2.4 0V20l-1.5 6z" fill="#9bd18b" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 29c2-5 20-5 22 0z" fill="#9a6b45" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="t-vinyl" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="#2f3133" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="16" r="7.5" fill="none" stroke="#55595c" stroke-width="1"/><circle cx="16" cy="16" r="3.6" fill="#ff8fb1" stroke="#383838" stroke-width="1"/><circle cx="16" cy="16" r=".9" fill="#383838"/><path d="M5 29c2-5 20-5 22 0z" fill="#9a6b45" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="t-trophy" viewBox="0 0 32 32"><path d="M10 5h12v6a6 6 0 0 1-12 0z" fill="#ffd84d" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 7H6.5c0 4 1.5 6 4 6.5M22 7h3.5c0 4-1.5 6-4 6.5" fill="none" stroke="#383838" stroke-width="1.6"/><path d="M16 17v5" stroke="#383838" stroke-width="2"/><path d="M11 27v-3.5h10V27z" fill="#a9744a" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="t-wheel" viewBox="0 0 32 32"><circle cx="16" cy="13" r="10" fill="#fff" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 13V3a10 10 0 0 1 8.7 5z" fill="#ff8fb1"/><path d="M16 13l8.7-5a10 10 0 0 1 0 10z" fill="#ffd84d"/><path d="M16 13l8.7 5A10 10 0 0 1 16 23z" fill="#2bbc8a"/><path d="M16 13v10a10 10 0 0 1-8.7-5z" fill="#7cc4ff"/><path d="M16 13l-8.7 5a10 10 0 0 1 0-10z" fill="#c9a0ff"/><path d="M16 13L7.3 8A10 10 0 0 1 16 3z" fill="#ffb020"/><circle cx="16" cy="13" r="10" fill="none" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="13" r="1.8" fill="#383838"/><path d="M5 29c2-5 20-5 22 0z" fill="#9a6b45" stroke="#383838" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  </svg>
+  <div class="cards grave">
+    <a tabindex="0" role="button"><span class="ico"><svg><use href="#t-skull"/></svg></span><div><b data-en="0day invites">0day-інвайти</b><span data-en="Selling tracker invites, 2009">Продаж інвайтів на трекер, 2009</span></div><p class="story" hidden data-en="A site selling invites to a 0day tracker &lt;i&gt;(yes, I really thought I would make money on it)&lt;/i&gt;. Spoiler - I did not)">Сайт з продажу інвайтів на 0day-трекер <i>(так, я справді думав на цьому заробити)</i>. Спойлер - не заробив)</p></a>
+    <a tabindex="0" role="button"><span class="ico"><svg><use href="#t-candle"/></svg></span><div><b data-en="muDay">muDay</b><span data-en="Just a song of the day, 2017">Просто пісня дня, 2017</span></div><p class="story" hidden data-en="The site showed a song of the day you could listen to. That is it, that is the whole idea - just a song of the day)">На сайті була пісня дня, яку можна було послухати. І все, це вся ідея - просто пісня дня)</p></a>
+    <a tabindex="0" role="button"><span class="ico"><svg><use href="#t-ghost"/></svg></span><div><b data-en="vision.pro">vision.pro</b><span data-en="Computer inventory, 2018-2019. Never went out to sell">Інвентаризація компів, 2018-2019. Не пішов продавати</span></div><p class="story" hidden data-en="A service for computer inventory. I built a site and an app you install on a computer, and it shows up in your dashboard by itself. Everything was nice - a dashboard, payments, plans at $10 a month, all working. Then came the marketing part, where you have to go out and pitch it so people buy. I got scared and did not go sell( Nobody ever came to the site, so I used it myself at work, and when I moved to another company, the project died">Сервіс для інвентаризації компів. Зробив сайт і апку, яку ставиш на комп, і він сам підтягується в кабінет. Все було гарно - свій кабінет, оплата, плани по 10$ на місяць, все працювало. А потім настав момент маркетингу, коли треба ходити і пропонувати, щоб купили. І я забоявся і не пішов продавати( На сайт так ніхто і не прийшов, тож я юзав його сам для роботи, а коли перейшов в іншу компанію, проєкт помер</p></a>
+    <a tabindex="0" role="button"><span class="ico"><svg><use href="#t-shovel"/></svg></span><div><b data-en="Service centers">Сервісні центри</b><span data-en="Service catalog on Drupal, 2018. Did not go sell, again">Каталог сервісів на Drupal, 2018. Знову не пішов продавати</span></div><p class="story" hidden data-en="A site about service centers in Ukraine, built on Drupal. I built it, rolled out the design, everything worked. I had to go out and offer it, but I did not, and the project died... again">Сайт по сервісних центрах України на Drupal. Розробив, накатив дизайн, все працювало. Треба було ходити і пропонувати сервіс, але я не пішов, і проєкт помер... знову</p></a>
+    <a tabindex="0" role="button"><span class="ico"><svg><use href="#t-note"/></svg></span><div><b data-en="Music site">Музичний сайт</b><span data-en="My own last.fm, 2018. Hosting got pricier than $10">Свій last.fm, 2018. Хостинг став дорожчим за 10$</span></div><p class="story" hidden data-en="A music site like last.fm, also on Drupal. Pages had song collections, you click play and a tiny YouTube window opens at the bottom and plays the song. The site filled itself - it found new artists, their top 10 songs and created pages. It closed because I did not plan to spend money &lt;i&gt;(I simply had none)&lt;/i&gt;, while hosting started costing more than $10 a month, and the database grew like crazy">Музичний сайт типу last.fm, теж на Drupal. На сторінках були підбірки пісень, клікаєш слухати, і внизу відкривається мініатюрне вікно ютюба, де і грає пісня. Сайт наповнювався сам - знаходив нових артистів, їх топ-10 пісень і створював сторінки. Закрився, бо витрачати гроші я не планував <i>(їх у мене просто не було)</i>, а підтримка почала брати більше 10$ на місяць, ще й база росла як на дріжджах</p></a>
+    <a tabindex="0" role="button"><span class="ico"><svg><use href="#t-throne"/></svg></span><div><b data-en="OnlyTopDonate">OnlyTopDonate</b><span data-en="A throne for donors, 2025. No Stripe in Ukraine">Трон для донатерів, 2025. Stripe в Україні не працює</span></div><p class="story" hidden data-en="I had an idea &lt;i&gt;(or maybe I saw it somewhere)&lt;/i&gt; for a site with one &quot;donate&quot; button that shows the latest donor with a timer &quot;on the throne&quot;. The only way to knock them off is another donation. Turned out Stripe, BuyMeACoffee, PayPal and basically anything with a decent payment integration is not available in Ukraine. So it stayed on a Stripe Sandbox and I just had fun with it)">Зʼявилась ідея <i>(чи може піддивився десь)</i> зробити сайт з однією кнопкою «донат», який показує останнього донатера з таймером «на троні». Скинути його з трону можна тільки іншим донатом. Виявилось, що в Україні недоступні Stripe, BuyMeACoffee, PayPal і взагалі все, де можна нормально прикрутити оплату. Тож лишився Stripe Sandbox, і я просто пофанився)</p></a>
+    <a tabindex="0" role="button"><span class="ico"><svg><use href="#t-cross"/></svg></span><div><b data-en="JoinMe">JoinMe</b><span data-en="Competition platform, 2025. Already existed">Платформа для змагань, 2025. Таке вже існувало</span></div><p class="story" hidden data-en="I wanted to build a platform for competitions. Companies and people get a page where they create a competition, add all the info &lt;i&gt;(where, when, how much, partners)&lt;/i&gt;, add participants and later the results. Never finished it, because it turned out a similar service already exists">Хотів зробити платформу для змагань. У компаній і людей є своя сторінка, де можна створити змагання, вказати всю інфу <i>(де, коли, скільки, партнери)</i>, додати учасників, а потім ще й результати. Так і не доробив, бо виявилось, що схожий сервіс вже є</p></a>
+    <a tabindex="0" role="button"><span class="ico"><svg><use href="#t-sign"/></svg></span><div><b data-en="UptimeArena">UptimeArena</b><span data-en="Battle of uptime providers, 2025. Never got past the domain">Битва аптайм-провайдерів, 2025. Далі домену не пішло</span></div><p class="story" hidden data-en="When I got Lovable, I thought why not build a cool site where different uptime providers show off their best uptime. I bought the domain, and that is where the idea stopped)">Коли в мене зʼявився Lovable, я подумав, а чому б не зробити класний сайт, де різні аптайм-провайдери показують свій найкращий аптайм. Купив домен, і на цьому ідея нікуди не просунулась)</p></a>
+    <a tabindex="0" role="button"><span class="ico"><svg><use href="#t-crack"/></svg></span><div><b data-en="Tutoria">Tutoria</b><span data-en="English blog, 2025. One article and done">Англомовний блог, 2025. Одна стаття і все</span></div><p class="story" hidden data-en="Instead of keeping up my old blog, I thought why not start one in English &lt;i&gt;(in the age of AI, yes)&lt;/i&gt;. Wrote a whole one article and dropped it... again)">Замість того, щоб вести свій старий блог, я подумав, а чому б не зробити англомовний <i>(і це в еру ШІ)</i>. Написав аж одну цілу статтю і забив... знову)</p></a>
+    <a tabindex="0" role="button"><span class="ico"><svg><use href="#t-wheel"/></svg></span><div><b>SpinDaily</b><span data-en="A roulette for daily standups, 2025">Рулетка для дейліків, 2025</span></div><p class="story" hidden data-en="A site with a few games for daily standups. You add the list of people who need to speak, press a button, and it randomly picks who goes next, one by one, with fun music and animation">Сайт з кількома іграми для дейліків. Додаєш список людей, які мають виступати, тиснеш кнопку, і воно по черзі рандомно, під прикольну музику й анімацію, каже, хто говорить наступним</p></a>
+    <a tabindex="0" role="button" data-href="https://redlightmeter.com"><span class="ico"><svg><use href="#t-rip"/></svg></span><div><b data-en="redlightmeter">redlightmeter <small class="alive">↗</small></b><span data-en="Niche site about panels, 2026. Google cut the traffic">Нішевий сайт про панелі, 2026. Google відрізав трафік</span></div><p class="story" hidden data-en="I went looking for a niche to make money with Claude. We found one - writing about red light panels. Built the site, filled it, added it to Google, got thousands of views, started signing up for affiliate programs, and then Google cut the traffic. It never came back. I suspected it might not work, but we tried anyway)">Вирішив з клодом пошукати нішу, на якій можна заробити. Знайшли - писати про панелі червоного світла. Зробили сайт, наповнили, додали в гугл, пішли тисячі переглядів, почали реєструвати партнерки, і тут гугл відрізав переходи. Досі не відновилось. Здогадувався, що може не вистрілити, але все одно спробували)</p></a>
+  </div>
+  <dialog id="rip"><div><button class="x" aria-label="Close">×</button><span class="ico"></span><b></b><p></p><a class="go" target="_blank" rel="noopener" data-en="Visit the site, while it is still alive ↗">Зайти на сайт, поки живий ↗</a></div></dialog>
+
+  <h2 data-en="What I have worked with / work with">Те, з чим працював / працюю</h2>
+  <pre class="json"><span class="p">{</span>
+  <span class="k">"stack"</span><span class="p">: {</span>
+    <span class="k">"containers"</span><span class="p">: [</span>
+      <span class="s">"Docker"</span><span class="p">,</span>
+      <span class="s">"Podman"</span><span class="p">,</span>
+      <span class="s">"containerd"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"kubernetes"</span><span class="p">: [</span>
+      <span class="s">"EKS"</span><span class="p">,</span>
+      <span class="s">"GKE"</span><span class="p">,</span>
+      <span class="s">"AKS"</span><span class="p">,</span>
+      <span class="s">"k3s"</span><span class="p">,</span>
+      <span class="s">"kind"</span><span class="p">,</span>
+      <span class="s">"Helm"</span><span class="p">,</span>
+      <span class="s">"helmfile"</span><span class="p">,</span>
+      <span class="s">"Kustomize"</span><span class="p">,</span>
+      <span class="s">"Karpenter"</span><span class="p">,</span>
+      <span class="s">"KEDA"</span><span class="p">,</span>
+      <span class="s">"Velero"</span><span class="p">,</span>
+      <span class="s">"External Secrets"</span><span class="p">,</span>
+      <span class="s">"Reloader"</span><span class="p">,</span>
+      <span class="s">"Cluster Autoscaler"</span><span class="p">,</span>
+      <span class="s">"Descheduler"</span><span class="p">,</span>
+      <span class="s">"Argo Rollouts"</span><span class="p">,</span>
+      <span class="s">"Talos"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"service_mesh"</span><span class="p">: [</span>
+      <span class="s">"Istio"</span><span class="p">,</span>
+      <span class="s">"Linkerd"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"gitops_ci"</span><span class="p">: [</span>
+      <span class="s">"ArgoCD"</span><span class="p">,</span>
+      <span class="s">"FluxCD"</span><span class="p">,</span>
+      <span class="s">"GitLab CI"</span><span class="p">,</span>
+      <span class="s">"GitHub Actions"</span><span class="p">,</span>
+      <span class="s">"Jenkins"</span><span class="p">,</span>
+      <span class="s">"Bitbucket Pipelines"</span><span class="p">,</span>
+      <span class="s">"CircleCI"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"clouds"</span><span class="p">: [</span>
+      <span class="s">"AWS"</span><span class="p">,</span>
+      <span class="s">"GCP"</span><span class="p">,</span>
+      <span class="s">"Azure"</span><span class="p">,</span>
+      <span class="s">"Cloudflare"</span><span class="p">,</span>
+      <span class="s">"Hetzner"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"serverless"</span><span class="p">: [</span>
+      <span class="s">"Lambda"</span><span class="p">,</span>
+      <span class="s">"ECS"</span><span class="p">,</span>
+      <span class="s">"Fargate"</span><span class="p">,</span>
+      <span class="s">"Elastic Beanstalk"</span><span class="p">,</span>
+      <span class="s">"Serverless Framework"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"virtualization"</span><span class="p">: [</span>
+      <span class="s">"vSphere"</span><span class="p">,</span>
+      <span class="s">"OpenStack"</span><span class="p">,</span>
+      <span class="s">"Proxmox"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"iac"</span><span class="p">: [</span>
+      <span class="s">"Terraform"</span><span class="p">,</span>
+      <span class="s">"OpenTofu"</span><span class="p">,</span>
+      <span class="s">"Terragrunt"</span><span class="p">,</span>
+      <span class="s">"CloudFormation"</span><span class="p">,</span>
+      <span class="s">"Ansible"</span><span class="p">,</span>
+      <span class="s">"Packer"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"monitoring"</span><span class="p">: [</span>
+      <span class="s">"Prometheus"</span><span class="p">,</span>
+      <span class="s">"Grafana"</span><span class="p">,</span>
+      <span class="s">"Loki"</span><span class="p">,</span>
+      <span class="s">"Thanos"</span><span class="p">,</span>
+      <span class="s">"VictoriaMetrics"</span><span class="p">,</span>
+      <span class="s">"Zabbix"</span><span class="p">,</span>
+      <span class="s">"ELK"</span><span class="p">,</span>
+      <span class="s">"OpenSearch"</span><span class="p">,</span>
+      <span class="s">"OpenTelemetry"</span><span class="p">,</span>
+      <span class="s">"Datadog"</span><span class="p">,</span>
+      <span class="s">"Sentry"</span><span class="p">,</span>
+      <span class="s">"Groundcover"</span><span class="p">,</span>
+      <span class="s">"Jaeger"</span><span class="p">,</span>
+      <span class="s">"New Relic"</span><span class="p">,</span>
+      <span class="s">"Kibana"</span><span class="p">,</span>
+      <span class="s">"OpenCost"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"security"</span><span class="p">: [</span>
+      <span class="s">"Vault"</span><span class="p">,</span>
+      <span class="s">"SOPS"</span><span class="p">,</span>
+      <span class="s">"Trivy"</span><span class="p">,</span>
+      <span class="s">"Snyk"</span><span class="p">,</span>
+      <span class="s">"ClamAV"</span><span class="p">,</span>
+      <span class="s">"Falco"</span><span class="p">,</span>
+      <span class="s">"OPA Gatekeeper"</span><span class="p">,</span>
+      <span class="s">"Kyverno"</span><span class="p">,</span>
+      <span class="s">"WireGuard"</span><span class="p">,</span>
+      <span class="s">"OpenVPN"</span><span class="p">,</span>
+      <span class="s">"Keycloak"</span><span class="p">,</span>
+      <span class="s">"oauth2-proxy"</span><span class="p">,</span>
+      <span class="s">"Teleport"</span><span class="p">,</span>
+      <span class="s">"Wazuh"</span><span class="p">,</span>
+      <span class="s">"GuardDuty"</span><span class="p">,</span>
+      <span class="s">"Security Hub"</span><span class="p">,</span>
+      <span class="s">"1Password"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"compliance"</span><span class="p">: [</span>
+      <span class="s">"ISO 27001"</span><span class="p">,</span>
+      <span class="s">"SOC 2"</span><span class="p">,</span>
+      <span class="s">"FedRAMP"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"data"</span><span class="p">: [</span>
+      <span class="s">"PostgreSQL"</span><span class="p">,</span>
+      <span class="s">"MySQL"</span><span class="p">,</span>
+      <span class="s">"Redis"</span><span class="p">,</span>
+      <span class="s">"MongoDB"</span><span class="p">,</span>
+      <span class="s">"Elasticsearch"</span><span class="p">,</span>
+      <span class="s">"Kafka"</span><span class="p">,</span>
+      <span class="s">"RabbitMQ"</span><span class="p">,</span>
+      <span class="s">"MSK"</span><span class="p">,</span>
+      <span class="s">"NATS"</span><span class="p">,</span>
+      <span class="s">"ClickHouse"</span><span class="p">,</span>
+      <span class="s">"MariaDB"</span><span class="p">,</span>
+      <span class="s">"Memcached"</span><span class="p">,</span>
+      <span class="s">"Cassandra"</span><span class="p">,</span>
+      <span class="s">"Zookeeper"</span><span class="p">,</span>
+      <span class="s">"Airflow"</span><span class="p">,</span>
+      <span class="s">"Neo4j"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"storage"</span><span class="p">: [</span>
+      <span class="s">"Longhorn"</span><span class="p">,</span>
+      <span class="s">"Ceph"</span><span class="p">,</span>
+      <span class="s">"MinIO"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"registry"</span><span class="p">: [</span>
+      <span class="s">"Nexus"</span><span class="p">,</span>
+      <span class="s">"Harbor"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"network"</span><span class="p">: [</span>
+      <span class="s">"Nginx"</span><span class="p">,</span>
+      <span class="s">"Traefik"</span><span class="p">,</span>
+      <span class="s">"HAProxy"</span><span class="p">,</span>
+      <span class="s">"Envoy"</span><span class="p">,</span>
+      <span class="s">"MikroTik"</span><span class="p">,</span>
+      <span class="s">"DNS"</span><span class="p">,</span>
+      <span class="s">"Calico"</span><span class="p">,</span>
+      <span class="s">"Cilium"</span><span class="p">,</span>
+      <span class="s">"Tailscale"</span><span class="p">,</span>
+      <span class="s">"Headscale"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"languages"</span><span class="p">: [</span>
+      <span class="s">"Bash"</span><span class="p">,</span>
+      <span class="s">"Python"</span><span class="p">,</span>
+      <span class="s">"Go"</span><span class="p">,</span>
+      <span class="s">"TypeScript"</span><span class="p">,</span>
+      <span class="s">"Groovy"</span><span class="p">,</span>
+      <span class="s">"Makefile"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"homelab"</span><span class="p">: [</span>
+      <span class="s">"CasaOS"</span><span class="p">,</span>
+      <span class="s">"Plex"</span><span class="p">,</span>
+      <span class="s">"Jellyfin"</span><span class="p">,</span>
+      <span class="s">"Sonarr"</span><span class="p">,</span>
+      <span class="s">"Radarr"</span><span class="p">,</span>
+      <span class="s">"Prowlarr"</span><span class="p">,</span>
+      <span class="s">"SABnzbd"</span><span class="p">,</span>
+      <span class="s">"Bazarr"</span><span class="p">,</span>
+      <span class="s">"Usenet"</span>
+    <span class="p">]</span><span class="p">,</span>
+    <span class="k">"soft_skills"</span><span class="p">: [</span>
+      <span class="s">"<span data-en="dailies">дейліки</span>"</span><span class="p">,</span>
+      <span class="s">"<span data-en="meetings instead of a couple of Slack messages">міти замість пари повідомлень в слаку</span>"</span><span class="p">,</span>
+      <span class="s">"free for call?"</span><span class="p">,</span>
+      <span class="s">"<span data-en="estimates">естімейти</span>"</span><span class="p">,</span>
+      <span class="s">"<span data-en="audits">аудити</span>"</span><span class="p">,</span>
+      <span class="s">"<span data-en="clients">клієнти</span>"</span><span class="p">,</span>
+      <span class="s">"<span data-en="managers">менеджери</span>"</span><span class="p">,</span>
+      <span class="s">"<span data-en="performance reviews">перформенс ревʼю</span>"</span>
+    <span class="p">]</span>
+  <span class="p">}</span>
+<span class="p">}</span></pre>
+</main>
+<script>
+// graveyard: click a card to read its story in a native dialog
+const rip = document.getElementById('rip');
+document.querySelectorAll('.grave a').forEach(a => {
+  const open = () => {
+    rip.querySelector('.ico').innerHTML = a.querySelector('.ico').innerHTML;
+    rip.querySelector('b').innerHTML = a.querySelector('b').innerHTML;
+    rip.querySelector('p').innerHTML = a.querySelector('.story').innerHTML;
+    const go = rip.querySelector('.go'); go.hidden = !a.dataset.href; go.href = a.dataset.href || '';
+    rip.querySelector('b').querySelector('.alive')?.remove();
+    rip.showModal();
+  };
+  a.onclick = open;
+  a.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } };
+});
+rip.querySelector('.x').onclick = () => rip.close();
+rip.onclick = ev => { if (ev.target === rip) rip.close(); };
+// language toggle: English text lives in data-en, Ukrainian is the markup itself
+const T = { uk: ['Володимир Стеценко', 'Володимир Стеценко'], en: ['Volodymyr Stetsenko', 'Volodymyr Stetsenko'] };
+document.querySelectorAll('[data-en]').forEach(e => e.dataset.uk = e.innerHTML);
+function setLang(l) {
+  document.documentElement.lang = l; document.title = T[l][0]; document.querySelector('.avatar').alt = T[l][1];
+  document.querySelectorAll('[data-en]').forEach(e => e.innerHTML = e.dataset[l]);
+  document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  localStorage.lang = l;
+}
+document.querySelectorAll('#lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+setLang(localStorage.lang || (/^(uk|ru)/.test(navigator.language) ? 'uk' : 'en'));
+</script>
+<canvas id="bgfx"></canvas>
+<script>
+// pixel landscape: two rows of hills, drifting clouds, square sun
+const c = document.getElementById('bgfx'), g = c.getContext('2d'), P = 8, R = Math.random;
+const fit = () => { c.width = innerWidth; c.height = innerHeight; }; fit(); addEventListener('resize', fit);
+const clouds = Array.from({ length: 6 }, () => ({ x: R() * innerWidth, y: 20 + R() * innerHeight * .45, n: 3 + R() * 4 | 0, v: .15 + R() * .3 }));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function draw() {
+  const w = c.width, h = c.height; g.clearRect(0, 0, w, h);
+  const small = w < 700; if (!small) { g.fillStyle = '#ffe08a'; g.fillRect(w - 140, 60, 48, 48); }
+  for (const k of clouds) {
+    if (!still) k.x += k.v; if (k.x > w + 100) k.x = -120;
+    g.fillStyle = '#e3eefc';
+    for (let i = 0; i < k.n; i++) g.fillRect((k.x + i * P * 2) | 0, k.y - (i % 2) * P, P * 3, P * 2);
+  }
+  [['#cdebd6', small ? 80 : 160, 0.004, 0], ['#a6dbb9', small ? 45 : 100, 0.007, 2]].forEach(([col, base, f, ph]) => {
+    g.fillStyle = col;
+    for (let x = 0; x < w; x += P) { const top = h - base - Math.round((Math.sin(x * f + ph) * 30 + Math.sin(x * f * 2.3) * 14) / P) * P; g.fillRect(x, top, P, h - top); }
+  });
+  requestAnimationFrame(draw);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5901ef9aea404c03bffa8a060aca50f5"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
